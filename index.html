@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Demet</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  background:#050509;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+}
+
+.scene{
+  width:100vw;
+  height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+
+/* YILDIZLAR */
+.stars{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 15% 25%, #9ff, transparent),
+    radial-gradient(1px 1px at 75% 45%, #9ff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #9ff, transparent),
+    radial-gradient(1px 1px at 65% 15%, #9ff, transparent);
+  animation: twinkle 6s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.25}
+  to{opacity:.7}
+}
+
+/* YAZI */
+.title{
+  position:absolute;
+  top:40px;
+  font-size:48px;
+  letter-spacing:12px;
+  color:#d6ffff;
+  text-shadow:0 0 12px #7ff,0 0 40px #7ff;
+}
+
+/* SVG */
+svg{
+  width:320px;
+  height:540px;
+  margin-bottom:30px;
+}
+
+/* ÇİZİM */
+.draw{
+  fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:1200;
+  stroke-dashoffset:1200;
+  animation: draw 2s forwards ease-out;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+@keyframes draw{ to{stroke-dashoffset:0} }
+
+/* RENKLER */
+.stem{stroke:#6ff;stroke-width:5}
+.leaf{stroke:#4fd;stroke-width:4}
+.flower{stroke:#eaffff;stroke-width:4}
+
+/* SALLANMA */
+.plant{
+  transform-origin: bottom center;
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway{
+  0%{transform:rotate(0deg)}
+  50%{transform:rotate(1.5deg)}
+  100%{transform:rotate(0deg)}
+}
+.delay1{animation-delay:0s}
+.delay2{animation-delay:-1s}
+.delay3{animation-delay:-2s}
+.delay4{animation-delay:-3s}
+.delay5{animation-delay:-4s}
+
+</style>
+</head>
+<body>
+
+<div class="scene">
+<div class="stars"></div>
+<div class="title">DEMET</div>
+
+<svg viewBox="0 0 320 540">
+
+<!-- 1 -->
+<g class="plant delay1">
+  <path class="draw stem" d="M80 520 L80 160"/>
+  <path class="draw leaf" d="M80 380 C20 360 30 320 80 330"/>
+  <path class="draw leaf" d="M80 340 C130 320 140 290 80 300"/>
+  <path class="draw flower" d="M80 160 C60 140 40 150 50 170 C65 185 75 175 80 160Z"/>
+</g>
+
+<!-- 2 -->
+<g class="plant delay2">
+  <path class="draw stem" d="M140 520 L140 120"/>
+  <path class="draw leaf" d="M140 360 C90 340 90 300 140 320"/>
+  <path class="draw leaf" d="M140 300 C190 280 190 240 140 260"/>
+  <path class="draw flower" d="M140 120 C120 95 170 95 140 70 C110 95 160 95 140 120Z"/>
+</g>
+
+<!-- 3 -->
+<g class="plant delay3">
+  <path class="draw stem" d="M200 520 L200 180"/>
+  <path class="draw leaf" d="M200 380 C160 360 160 330 200 340"/>
+  <path class="draw leaf" d="M200 350 C250 330 240 300 200 320"/>
+  <path class="draw flower" d="M200 180 C180 160 220 160 200 140 C175 160 225 160 200 180Z"/>
+</g>
+
+<!-- 4 -->
+<g class="plant delay4">
+  <path class="draw stem" d="M240 520 L240 150"/>
+  <path class="draw leaf" d="M240 360 C200 340 200 310 240 330"/>
+  <path class="draw leaf" d="M240 320 C280 300 270 270 240 290"/>
+  <path class="draw flower" d="M240 150 C220 130 260 130 240 110 C215 130 265 130 240 150Z"/>
+</g>
+
+<!-- 5 -->
+<g class="plant delay5">
+  <path class="draw stem" d="M40 520 L40 190"/>
+  <path class="draw leaf" d="M40 390 C10 370 15 340 40 350"/>
+  <path class="draw leaf" d="M40 340 C70 320 65 300 40 310"/>
+  <path class="draw flower" d="M40 190 C20 170 60 170 40 150 C15 170 65 170 40 190Z"/>
+</g>
+
+</svg>
+</div>
+</body>
+</html>
